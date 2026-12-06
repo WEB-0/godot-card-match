@@ -1,0 +1,39 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game.gd" id="1_game"]
+[ext_resource type="Script" path="res://sfx.gd" id="2_sfx"]
+[ext_resource type="AudioStream" path="res://audio/touch_card.wav" id="11_flip"]
+[ext_resource type="AudioStream" path="res://audio/correct_card.wav" id="12_match"]
+[ext_resource type="AudioStream" path="res://audio/wrong_card.wav" id="13_miss"]
+
+[ext_resource type="Script" path="res://match_ui.gd" id="14_ui"]
+[ext_resource type="Shader" path="res://brushed_metal.gdshader" id="15_metal"]
+
+[sub_resource type="ShaderMaterial" id="Material_table"]
+shader = ExtResource("15_metal")
+
+[node name="Game" type="Node2D"]
+material = SubResource("Material_table")
+script = ExtResource("1_game")
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+script = ExtResource("2_sfx")
+flip_sound = ExtResource("11_flip")
+match_sound = ExtResource("12_match")
+miss_sound = ExtResource("13_miss")
+
+[node name="Countdown" type="Timer" parent="."]
+wait_time = 1.0
+
+[node name="Board" type="Node2D" parent="."]
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="MatchUI" type="Control" parent="Ui"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("14_ui")

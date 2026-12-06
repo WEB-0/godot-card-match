@@ -1,0 +1,12 @@
+# Godot이 각 프로젝트에서 생성하는 로컬 파일
+.godot/
+.import/
+build/
+exports/
+export_credentials.cfg
+
+# 운영체제 메타데이터
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
